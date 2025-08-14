@@ -1,7 +1,18 @@
 public class Circle {
     private double radius;
 
+    public Circle() {
+        this(1.0);
+    }
+
     public Circle(double radius) {
+        this.radius = radius;
+    }
+
+    public double getRadius() {
+        return radius;
+    }
+    public void setRadius(double radius) {
         this.radius = radius;
     }
 
@@ -9,20 +20,15 @@ public class Circle {
         return Math.PI * radius * radius;
     }
 
-    public double calculateCircumference() {
-        return 2 * Math.PI * radius;
-    }
-
-    public void displayDetails() {
-        System.out.println("Radius: " + radius);
-        System.out.println("Area: " + calculateArea());
-        System.out.println("Circumference: " + calculateCircumference());
-    }
-}
-
-class Main {
     public static void main(String[] args) {
-        Circle circle = new Circle(7.5);
-        circle.displayDetails();
+        Circle c1 = new Circle();
+        System.out.println("Default Circle Radius: " + c1.getRadius());
+        System.out.println("Area: " + c1.calculateArea());
+
+        System.out.println();
+
+        Circle c2 = new Circle(5.5);
+        System.out.println("Custom Circle Radius: " + c2.getRadius());
+        System.out.println("Area: " + c2.calculateArea());
     }
 }

@@ -3,9 +3,34 @@ public class Book {
     private String author;
     private double price;
 
+    public Book() {
+        this("Unknown", "Unknown", 0.0);
+    }
+
     public Book(String title, String author, double price) {
         this.title = title;
         this.author = author;
+        this.price = price;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+    public void setPrice(double price) {
         this.price = price;
     }
 
@@ -14,11 +39,15 @@ public class Book {
         System.out.println("Author: " + author);
         System.out.println("Price: ₹" + price);
     }
-}
 
-class Main {
     public static void main(String[] args) {
-        Book book = new Book("Wings of Fire", "A.P.J. Abdul Kalam", 299);
-        book.displayDetails();
+        Book b1 = new Book();
+        b1.displayDetails();
+
+        System.out.println();
+
+        Book b2 = new Book("Java Basics", "James Gosling", 450.75);
+        b2.displayDetails();
     }
 }
+
