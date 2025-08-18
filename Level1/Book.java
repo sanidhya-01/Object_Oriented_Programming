@@ -1,53 +1,40 @@
-public class Book {
+class Book {
+    private static String libraryName = "City Central Library";
+    private final String isbn;
     private String title;
     private String author;
-    private double price;
 
-    public Book() {
-        this("Unknown", "Unknown", 0.0);
-    }
-
-    public Book(String title, String author, double price) {
+    public Book(String isbn, String title, String author) {
+        this.isbn = isbn;
         this.title = title;
         this.author = author;
-        this.price = price;
     }
 
-    public String getTitle() {
-        return title;
-    }
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getAuthor() {
-        return author;
-    }
-    public void setAuthor(String author) {
-        this.author = author;
+    public void displayBookDetails() {
+        if (this instanceof Book) {
+            System.out.println("Library Name: " + libraryName);
+            System.out.println("ISBN: " + this.isbn);
+            System.out.println("Title: " + this.title);
+            System.out.println("Author: " + this.author);
+            System.out.println("---------------------------");
+        } else {
+            System.out.println("Invalid Book object.");
+        }
     }
 
-    public double getPrice() {
-        return price;
-    }
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public void displayDetails() {
-        System.out.println("Title: " + title);
-        System.out.println("Author: " + author);
-        System.out.println("Price: ₹" + price);
-    }
-
-    public static void main(String[] args) {
-        Book b1 = new Book();
-        b1.displayDetails();
-
-        System.out.println();
-
-        Book b2 = new Book("Java Basics", "James Gosling", 450.75);
-        b2.displayDetails();
+    public static void displayLibraryName() {
+        System.out.println("Library: " + libraryName);
     }
 }
 
+public class LibraryManagementSystem {
+    public static void main(String[] args) {
+        Book b1 = new Book("ISBN101", "The Alchemist", "Paulo Coelho");
+        Book b2 = new Book("ISBN102", "Wings of Fire", "A.P.J. Abdul Kalam");
+
+        b1.displayBookDetails();
+        b2.displayBookDetails();
+
+        Book.displayLibraryName();
+    }
+}
